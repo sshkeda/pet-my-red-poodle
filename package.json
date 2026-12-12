@@ -1,0 +1,33 @@
+{
+  "name": "pet-my-red-poodle",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Pet Sunny the red standard poodle and play fetch in your browser.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node build.mjs --serve",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "keywords": [
+    "javascript",
+    "threejs",
+    "webgl",
+    "browser-game",
+    "virtual-pet",
+    "dog",
+    "poodle",
+    "procedural-animation",
+    "inverse-kinematics",
+    "web-audio"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

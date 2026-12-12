@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="white">
+<title>Pet My Red Poodle | Play Fetch with Sunny</title>
+<link rel="canonical" href="https://petmyredpoodle.com/">
+<meta property="og:site_name" content="Pet My Red Poodle">
+<meta name="author" content="Stephen Shkeda">
+<meta name="twitter:description" content="Meet Sunny, my red standard poodle. Scratch his ears or throw his squeaky pig. Just watch out for his paws.">
+<meta name="description" content="Meet Sunny, a red standard poodle. Scratch his ears, throw a tennis ball, or squeeze his favorite pig in this free 3D dog game for mobile and desktop.">
+<meta property="og:title" content="Pet My Red Poodle">
+<meta property="og:type" content="website">
+<meta property="og:description" content="He loves ear scratches. He hates it when you touch his paws.">
+<meta property="og:url" content="https://petmyredpoodle.com/">
+<meta property="og:image" content="https://petmyredpoodle.com/sunny.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunny the red poodle licking a hand cursor.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pet My Red Poodle">
+<meta name="twitter:creator" content="@sshkeda">
+<meta name="twitter:image" content="https://petmyredpoodle.com/sunny.jpg">
+<meta name="twitter:image:alt" content="Sunny the red poodle licking a hand cursor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='6' y='26' font-family='system-ui' font-size='31' font-weight='bold' fill='%23a04d28'%3Es%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Sunny Sans";src:url("SUNNY_REGULAR") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Sunny Sans";src:url("SUNNY_MEDIUM") format("woff2");font-style:normal;font-weight:550;font-display:swap}
+*{margin:0;box-sizing:border-box}
+html,body{overflow:hidden;background:white;height:100%;overscroll-behavior:none}
+canvas,img{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;outline:none}
+picture{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:white;transition:opacity .11s ease-out}
+noscript p,#retry{position:fixed;bottom:5%;width:100%;text-align:center;z-index:2;font:16px system-ui}
+#retry{background:white;padding:12px;color:#261e18}
+#retry a{color:inherit}
+picture.ready{opacity:0}
+picture img{top:50%;left:50%;width:auto;height:100%;max-width:none;transform:translate(-50%,-50%)}
+@media(max-aspect-ratio:676/1000){picture img{width:100%;height:auto}}
+@media(prefers-reduced-motion:reduce){picture{transition:none}}
+canvas[data-hand="open"]{cursor:url("HAND_OPEN") 12 4,grab}
+:root{--scratch:url("HAND_CLOSED")}
+canvas[data-hand="rub"]{cursor:var(--scratch) 12 6,grabbing}
+#first-touch{position:fixed;z-index:1;top:0;left:0;width:35px;height:35px;pointer-events:none;background:var(--scratch) center/contain no-repeat}
+canvas{cursor:grab}
+canvas[data-hand="toy"]{cursor:url("HAND_OPEN") 12 4,grab}
+canvas[data-hand="drag"]{cursor:grabbing}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(env(safe-area-inset-top),clamp(20px,3.4vh,40px)) clamp(20px,3.3vw,62px);pointer-events:none;user-select:none;font-family:"Sunny Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#261e18;letter-spacing:-.008em}
+h1{display:flex;align-items:center;gap:10px;font-size:clamp(19px,1.55vw,25px);font-weight:550;line-height:1.1;letter-spacing:-.022em}
+header a{display:flex;align-items:center;gap:.32em;font-weight:400;font-size:clamp(14px,1.1vw,18px);color:#766f69;text-decoration:none;pointer-events:auto;min-height:32px}
+header strong{font-weight:550;color:#281e18}
+header a svg{width:1em;color:#281e18;transition:transform .16s}
+header a:hover strong{text-decoration:underline;text-underline-offset:3px}
+header a:hover svg{transform:translate(1.5px,-1.5px)}
+@media(max-width:540px){header{padding: max(10px,env(safe-area-inset-top)) 16px}h1{font-size:17px;gap:6px}header a{font-size:13px;display:flex;gap:3px;white-space:nowrap;line-height:1.2;min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<canvas aria-label="Pet Sunny. Drag the background to orbit. Pinch or scroll to zoom. Drag to toss a toy. You can drag separate toys with different fingers. Stroke his head, ears or chest. Tap his nose for a kiss.">Scratch Sunny’s ears or drag a toy to play fetch. You need a browser with WebGL 2 to play.</canvas>
+<p hidden id="retry" role="alert">Sunny couldn’t load. Check your connection and WebGL support, then <a href="">try again</a>.</p>
+<noscript><p>Enable JavaScript to pet Sunny and play fetch in your browser.</p></noscript>
+<picture>
+<source media="(max-aspect-ratio: 676/1000)" srcset="MOBILE_POSTER">
+<source media="(max-aspect-ratio: 879/1000)" srcset="NARROW_POSTER">
+<source media="(max-aspect-ratio: 1269/1000)" srcset="SQUARE_POSTER">
+<img src="WIDE_POSTER" width="1440" height="900" fetchpriority="high" alt="Sunny the red standard poodle sitting beside a tennis ball, a rope ring and a pink pig.">
+</picture>
+</main>
+<header>
+<h1>pet my red poodle</h1>
+<a href="https://x.com/sshkeda" target="_blank" rel="noopener noreferrer" aria-label="Built by Stephen on X"><span>Built by</span> <strong>Stephen</strong><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+</header>
+<!--
+SITE_LICENSE
+THREE_LICENSE
+-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pet My Red Poodle","url":"https://petmyredpoodle.com/","image":"https://petmyredpoodle.com/sunny.jpg","description":"Pet Sunny, a red standard poodle, and play fetch with his favorite toys.","applicationCategory":"GameApplication","gamePlatform":"Web browser","operatingSystem":"Any","playMode":"https://schema.org/SinglePlayer","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Stephen Shkeda","url":"https://x.com/sshkeda"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>SITE_SCRIPT</script>
+</body>
+</html>
